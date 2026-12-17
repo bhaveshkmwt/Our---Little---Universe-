@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ♡</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:linear-gradient(145deg,#080610,#171027,#090710);
+ color:white;
+ font-family:Georgia,serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+header{
+ text-align:center;
+ padding:65px 15px 35px;
+}
+header .heart{font-size:35px;color:#ff80ae}
+h1{
+ font-size:35px;
+ letter-spacing:3px;
+ margin:15px 0;
+ text-shadow:0 0 20px #d36bba;
+}
+header p{color:#c6b5d6;font-size:14px}
+nav{
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:10px;padding:15px;
+ position:sticky;top:0;
+ background:#100c1deF;z-index:5;
+}
+button{
+ background:#251a35;color:white;
+ border:1px solid #79518d;
+ padding:11px 17px;border-radius:25px;
+ cursor:pointer;
+}
+button:hover{background:#75436f}
+section{
+ display:none;max-width:850px;
+ margin:35px auto;padding:25px;
+ animation:fade .5s;
+}
+section.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+h2{text-align:center;color:#ffafd0;margin-bottom:22px}
+.card{
+ background:#ffffff0c;
+ border:1px solid #ffffff20;
+ border-radius:16px;padding:20px;
+ margin:15px 0;
+}
+input,textarea{
+ width:100%;padding:13px;margin:9px 0;
+ background:#ffffff12;border:1px solid #79518d;
+ border-radius:9px;color:white;
+}
+textarea{min-height:110px}
+input[type=file]{font-size:13px}
+.action{margin-top:10px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin-top:20px;
+}
+.gallery img{width:100%;border-radius:12px}
+.memory{
+ border-left:2px solid #e98bb7;
+ padding:12px 18px;margin:18px 0;
+ background:#ffffff09;border-radius:8px;
+}
+footer{text-align:center;padding:35px;color:#bba9c9}
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:-1;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#dca8ff 1px,transparent 1px);
+ background-size:90px 90px,140px 140px;
+ background-position:0 0,40px 50px;
+ opacity:.3;
+}
+.big{font-size:28px;text-align:center;margin:25px}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+<div class="heart">♡</div>
+<h1>OUR LITTLE UNIVERSE</h1>
+<p>A little world made with love.</p>
+<div class="big">✦ ♡ ✦</div>
+<button onclick="show('story')">Enter Our Universe ♡</button>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('story')">Our Story</button>
+<button onclick="show('letters')">Letters</button>
+<button onclick="show('gallery')">Gallery</button>
+<button onclick="show('voice')">Voice Room</button>
+<button onclick="show('memories')">Memories</button>
+<button onclick="show('reasons')">Reasons</button>
+<button onclick="show('secret')">Secret Box</button>
+</nav>
+
+<section id="home" class="active">
+<h2>Welcome to our little world ♡</h2>
+<div class="card">
+<p style="text-align:center;line-height:2">
+Somewhere in this huge universe,<br>
+two people created their own little world.<br>
+And this is a small collection of that world. ♡
+</p>
+</div>
+</section>
+
+<section id="story">
+<h2>Our Story ✨</h2>
+<div class="card">
+<input id="storyTitle" placeholder="Memory title">
+<input id="storyDate" type="date">
+<textarea id="storyText" placeholder="Write your story..."></textarea>
+<button onclick="addMemory()">Add to our story</button>
+<div id="storyList"></div>
+</div>
+</section>
+
+<section id="letters">
+<h2>Letters for you 💌</h2>
+<div class="card">
+<input id="letterTitle" placeholder="Letter title">
+<textarea id="letterText" placeholder="Write your letter here..."></textarea>
+<button onclick="addLetter()">Save letter</button>
+<div id="letterList"></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Our Memories in Pictures 📸</h2>
+<div class="card">
+<p>Add your favourite photos:</p>
+<input type="file" id="photoInput" accept="image/*" multiple>
+<div class="gallery" id="photoGallery"></div>
+</div>
+</section>
+
+<section id="voice">
+<h2>Your Voice Room 🎙️</h2>
+<div class="card">
+<p>Add your voice recordings:</p>
+<input type="text" id="audioTitle" placeholder="Recording title">
+<input type="file" id="audioInput" accept="audio/*">
+<button onclick="addAudio()">Add recording</button>
+<div id="audioList"></div>
+</div>
+</section>
+
+<section id="memories">
+<h2>Our Memory Wall ♡</h2>
+<div class="card">
+<p style="text-align:center;line-height:2">
+Every little moment matters.<br>
+Every conversation, every smile,<br>
+every memory has its own place here.
+</p>
+</div>
+</section>
+
+<section id="reasons">
+<h2>Little Reasons Why You Matter 💗</h2>
+<div class="card">
+<input id="reasonInput" placeholder="Write a reason...">
+<button onclick="addReason()">Add reason</button>
+<div id="reasonList"></div>
+</div>
+</section>
+
+<section id="secret">
+<h2>A Little Secret 🔐</h2>
+<div class="card" style="text-align:center">
+<p>There's something waiting for you...</p>
+<br>
+<button onclick="document.getElementById('secretMessage').style.display='block'">
+Open your surprise ♡
+</button>
+<p id="secretMessage" style="display:none;margin-top:25px;line-height:2">
+You are an important part of my little universe. ♡
+</p>
+</div>
+</section>
+
+<footer>
+Made with ♡ for someone special.
+<br><br>
+✦ OUR LITTLE UNIVERSE ✦
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function addMemory(){
+ let t=storyTitle.value,d=storyDate.value,x=storyText.value;
+ if(!t||!x)return alert('Fill in the memory first!');
+ storyList.innerHTML+=`<div class="memory"><h3>${safe(t)}</h3><small>${safe(d)}</small><p>${safe(x)}</p></div>`;
+ storyTitle.value=storyDate.value=storyText.value='';
+}
+
+function addLetter(){
+ let t=letterTitle.value,x=letterText.value;
+ if(!t||!x)return alert('Write your letter first!');
+ letterList.innerHTML+=`<div class="memory"><h3>💌 ${safe(t)}</h3><p>${safe(x)}</p></div>`;
+ letterTitle.value=letterText.value='';
+}
+
+function safe(s){
+ let el=document.createElement('div');
+ el.textContent=s;
+ return el.innerHTML;
+}
+
+photoInput.addEventListener('change',function(){
+ [...this.files].forEach(file=>{
+  let img=document.createElement('img');
+  img.src=URL.createObjectURL(file);
+  photoGallery.appendChild(img);
+ });
+});
+
+function addAudio(){
+ let file=audioInput.files[0],title=audioTitle.value;
+ if(!file||!title)return alert('Choose a recording and enter its title!');
+ let div=document.createElement('div');
+ div.className='memory';
+ let h=document.createElement('h3');
+ h.textContent=title;
+ let audio=document.createElement('audio');
+ audio.controls=true;
+ audio.src=URL.createObjectURL(file);
+ audio.style.width='100%';
+ div.append(h,audio);
+ audioList.appendChild(div);
+ audioInput.value='';
+ audioTitle.value='';
+}
+
+function addReason(){
+ let x=reasonInput.value;
+ if(!x)return;
+ let p=document.createElement('div');
+ p.className='memory';
+ p.textContent='♡ '+x;
+ reasonList.appendChild(p);
+ reasonInput.value='';
+}
+</script>
+</body>
+</html>
